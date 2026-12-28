@@ -14,6 +14,7 @@ async def index_company_experience(
 ) -> int:
     chunks = experience_chunker(payload)
     company_id = payload.company_id
+    vectors = []
 
     if chunks:
         vectors = await run_in_threadpool(embedding_service.embed_many, chunks)

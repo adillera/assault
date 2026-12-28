@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI):
 
         yield
 
-        engine.dispose()
+        await engine.dispose()
 
 
 def get_embedding_service(request: Request) -> EmbeddingService:
