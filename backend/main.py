@@ -9,6 +9,7 @@ from sqlalchemy import text, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.services.embedding import EmbeddingService
 from src.services.indexing import index_company_experience
+from src.services.retrieval import search_experiences
 from fastapi import FastAPI, Depends, Request
 from src.models import Base, Company, Experience
 from src.models.companies import find_or_create_company_using_name
@@ -69,3 +70,16 @@ async def create_experience(
         "chunks_indexed": chunk_count,
         "message": "Company experience indexed",
     }
+
+
+@app.post("/search")
+async def search(
+    query: str,
+    db_session: AsyncSession = Depends(get_session),
+    embedding_service: EmbeddingService = Depends(get_embedding_service),
+):
+    results = await search_experiences(
+        query=query, db_session=db_session, embedding_service=embedding_service
+    )
+
+    return results
