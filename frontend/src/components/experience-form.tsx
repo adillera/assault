@@ -11,7 +11,9 @@ type CompanyExperienceRequest = {
     end_date: string | null;
   };
   experience_payload: {
+    project_title: string;
     content: string;
+    technologies: { name: string }[];
   };
 };
 
@@ -31,6 +33,15 @@ export default function ExperienceForm() {
     const data = new FormData(form);
     const field = (name: string) => String(data.get(name) ?? "").trim();
 
+    const technologies = [
+      ...new Set(
+        field("technologies")
+          .split(",")
+          .map((name) => name.trim())
+          .filter(Boolean),
+      ),
+    ].map((name) => ({ name }));
+
     const payload: CompanyExperienceRequest = {
       company_payload: {
         name: field("company_name"),
@@ -38,7 +49,11 @@ export default function ExperienceForm() {
         start_date: field("start_date"),
         end_date: field("end_date") || null,
       },
-      experience_payload: { content: field("experience") },
+      experience_payload: {
+        project_title: field("project_title"),
+        content: field("experience"),
+        technologies,
+      },
     };
 
     setSubmitting(true);
@@ -125,6 +140,25 @@ export default function ExperienceForm() {
           />
         </label>
       </div>
+
+      <label className="block text-sm font-medium">
+        Project title
+        <input
+          name="project_title"
+          required
+          pattern=".*\S.*"
+          className={inputClass}
+        />
+      </label>
+
+      <label className="block text-sm font-medium">
+        Technologies
+        <input
+          name="technologies"
+          placeholder="Comma-separated, e.g. Python, FastAPI, PostgreSQL"
+          className={inputClass}
+        />
+      </label>
 
       <label className="block text-sm font-medium">
         Experience
