@@ -4,6 +4,7 @@ from src.config.schema import (
     CompanyRequest,
     ExperienceRequest,
     CompanyExperienceRequest,
+    SearchRequest,
 )
 from sqlalchemy import text, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -74,12 +75,12 @@ async def create_experience(
 
 @app.post("/search")
 async def search(
-    query: str,
+    payload: SearchRequest,
     db_session: AsyncSession = Depends(get_session),
     embedding_service: EmbeddingService = Depends(get_embedding_service),
 ):
     results = await search_experiences(
-        query=query, db_session=db_session, embedding_service=embedding_service
+        query=payload.query, db_session=db_session, embedding_service=embedding_service
     )
 
     return results

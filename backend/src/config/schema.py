@@ -23,3 +23,7 @@ class ExperienceRequest(BaseModel):
 class CompanyExperienceRequest(BaseModel):
     company_payload: CompanyRequest
     experience_payload: ExperienceRequest
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(min_length=1)

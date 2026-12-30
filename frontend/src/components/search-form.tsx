@@ -29,7 +29,11 @@ export default function SearchForm() {
     try {
       const response = await fetch(
         `/api/search?${new URLSearchParams({ query })}`,
-        { method: "POST" },
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query }),
+        },
       );
 
       if (!response.ok) {
@@ -87,12 +91,16 @@ export default function SearchForm() {
               className="rounded-md border border-foreground/15 p-4"
             >
               <div className="flex justify-between gap-4">
-                <h2 className="text-sm font-semibold">{result.project_title}</h2>
+                <h2 className="text-sm font-semibold">
+                  {result.project_title}
+                </h2>
                 <span className="shrink-0 text-xs text-foreground/60">
                   Similarity {result.similarity.toFixed(3)}
                 </span>
               </div>
-              <p className="mt-2 whitespace-pre-wrap text-sm">{result.content}</p>
+              <p className="mt-2 whitespace-pre-wrap text-sm">
+                {result.content}
+              </p>
             </li>
           ))}
         </ul>
